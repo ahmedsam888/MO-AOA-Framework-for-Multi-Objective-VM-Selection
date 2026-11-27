@@ -1,0 +1,16 @@
+Owner: ahmedsam888
+Suggested repository name: MO-AOA-Healthcare
+Intended URL (not yet created or verified): https://github.com/ahmedsam888/MO-AOA-Healthcare
+
+1. On https://github.com/new create an empty PUBLIC repository named MO-AOA-Healthcare
+   under ahmedsam888. Do not initialize a README, license, or gitignore remotely.
+2. In PowerShell:
+   Set-Location 'C:\Users\aysamti\OneDrive - Vermeg\Documents\MO-AOA-publication'
+   git push -u origin main
+3. Confirm that the repository and its files are visible publicly.
+4. Add the verified URL to CITATION.cff as repository-code and to the article's
+   Code Availability statement. Do not describe it as public before step 3 succeeds.
+5. Archive a tagged release and raw experiment outputs separately for a persistent DOI.
+
+The local repository has origin configured to the intended URL, but no push was performed.
+The manuscript drafts and private reviewer correspondence are not included.

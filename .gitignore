@@ -1,0 +1,26 @@
+# Build output and generated experiment data (publish result batches on Zenodo, not in git)
+target/
+results/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local tool installs and editors
+.tools/
+.idea/
+.vscode/
+*.log
+hs_err_pid*
+.kiro/
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+# Python environments
+publication-check/
+tmp*/

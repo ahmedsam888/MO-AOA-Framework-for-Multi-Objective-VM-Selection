@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "MO-AOA for Multi-Objective VM Selection in Healthcare Hybrid Cloud-IoT Systems"
+version: 0.1.0
+license: GPL-3.0-only
+keywords:
+  - Archimedes Optimization Algorithm
+  - multi-objective optimization
+  - virtual machine selection
+  - CloudSim Plus
+  - healthcare Cloud-IoT
+authors:
+  - family-names: Samti
+    given-names: Ahmed Yosreddin
+    affiliation: "SMART Lab, University of Tunis, Tunisia"
+  - family-names: Ben Jaafar
+    given-names: Ines
+    affiliation: "SMART Lab, University of Tunis, Tunisia"
+  - family-names: Nouaouri
+    given-names: Issam
+    affiliation: "LGI2A, Université d'Artois, France"
