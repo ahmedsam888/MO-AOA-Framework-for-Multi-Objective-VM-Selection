@@ -1,0 +1,2 @@
+Input runs.csv SHA256: 4a4866d3678ec2e14c666fa1c2a3975f875944a2e292f2cfa6fc100597b02ac6
+Post-hoc analysis; no new optimizer runs. Two-sided paired Wilcoxon, zero differences dropped, average ranks for ties, exact sign enumeration for <=18 nonzero pairs; tie/continuity-corrected normal approximation otherwise. Global Holm family: 6 contrasts x 8 metrics = 48 tests. Missing metrics omitted pairwise. Sign of effect and differences: first algorithm minus second. All-zero differences: p=1, effect=0 (no evidence of difference, not equivalence).

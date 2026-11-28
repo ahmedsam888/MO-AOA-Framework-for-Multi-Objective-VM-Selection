@@ -43,7 +43,7 @@ def panels(specs):
 \node (c) [below=of b] {Choose population guide; update AOA scalars};
 \node (d) [below=of c] {Generate candidates by discrete reassignment};
 \node (e) [below=of d] {Repair and evaluate; update archive; accept unless parent dominates};
-\node (f) [below=of e] {Repeat to 250 iterations; save snapshots};
+\node (f) [below=of e] {Stop after 250 iterations. Saved HV snapshots are diagnostic only};
 \node (g) [below=of f] {Select: critical misses, soft SLA, normalized latency, energy, cost};
 \node (h) [below=of g] {Simulate selected mapping; compute indicators after batch};
 \draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);\draw[->] (e)--(f);\draw[->] (f)--(g);\draw[->] (g)--(h);

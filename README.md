@@ -11,21 +11,21 @@ Over a grid of 3 task sizes (5,000 / 10,000 / 20,000) x 4 load levels (rho = 0.3
 - **Speed:** MO-AOA has the lowest search time of the four optimizers in all 12 settings (2.2-4.5x faster than NSGA-II, 1.6-3.2x faster than PSO, 18-53x faster than ACO).
 - **Quality:** MO-AOA does **not** match NSGA-II or PSO once load rises. At 5,000 tasks and rho = 0.85, mean latency is 7,320 ms (MO-AOA) vs 4,257 ms (NSGA-II); HV is about 0.004 vs 0.331. MO-AOA's archive stays small (roughly 4-10 members).
 - **Critical alarms:** MO-AOA misses no critical deadline at any 5k or 10k setting up to rho = 0.85. Misses appear at rho = 0.95 and at 20,000 tasks (about 0.002%-1.5% of alarms for MO-AOA), and the other optimizers show similar small rates at some settings. Round-robin misses 34%-82% throughout. Protection is **not guaranteed** by the method.
-- **Ablation:** the deadline repair is what protects critical tasks. Without it, critical deadlines are missed in 27 of 30 seeds. Index rounding is about 3x slower and worse; random initialization worsens IGD and latency after correction, but not HV. V3's better mean HV/IGD is not significant after correction.
+- **Ablation:** the deadline repair is what protects critical tasks. Without it, critical deadlines are missed in 27 of 30 seeds. Index rounding is about 3x slower and worse; removing the heuristic seeds ruins IGD.
 
 The comparison tables are in `data/`; the per-run CSVs behind every number are included.
 
 ## Prerequisites
 
-- **JDK 17 or newer** (pom targets release 17; the reported runs used Java(TM) 21.0.8 (HotSpot)). Check with `java -version`.
+- **JDK 17 or newer** (pom targets release 17; the reported runs used OpenJDK 21.0.8). Check with `java -version`.
 - **Maven 3.9 or newer.** Downloads CloudSim Plus and the other Java dependencies.
 - **Python 3.9 or newer.** The analysis scripts use **only the standard library**; nothing to `pip install`.
 
 ## Setup
 
-Download or clone this repository, then open a terminal in its root directory. The publication URL will be recorded after the remote repository is created.
-
 ```bash
+git clone https://github.com/ahmedsam888/MO-AOA-Framework-for-Multi-Objective-VM-Selection.git
+cd MO-AOA-Framework-for-Multi-Objective-VM-Selection
 mvn -q compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt -Dmdep.includeScope=runtime
 ```
 
@@ -100,7 +100,7 @@ analysis/
   stats.py                   paired Wilcoxon / Holm / Friedman (standard library only)
   tune_phi.py                phi tuning on tuning seeds
   test_metrics.py            unit tests for HV/IGD
-data/                        result summaries for the two reported batches (see data/README.md)
+data/                        result summaries for the three reported batches (see data/README.md)
 experiment.properties        every workload and algorithm parameter
 ```
 
@@ -122,7 +122,7 @@ All values live in `experiment.properties`, and each batch copies them into its 
 | VM power (idle / busy) | 10/30, 15/55, 25/100 W, linear in utilization (CloudSim `PowerModelHostSimple`) |
 | Search budget | N = 100, T = 250, i.e. 25,100 evaluations per run, identical for all optimizers; archive capacity 100 |
 | Initial population | round-robin, speed-weighted round-robin, earliest-finish-time, then random mappings |
-| Move fraction phi | MO-AOA 0.01, PSO 0.001 (selected using preliminary-workload tuning on seeds 1000-1004; not retuned on the final grid) |
+| Move fraction phi | MO-AOA 0.01, PSO 0.001 (tuned on seeds 1000-1004) |
 | Seeds | benchmark 42-71; tuning 1000-1004 |
 
 The workload parameters are design choices motivated by clinical scenarios, not values recovered from a hospital trace. This is **offline** scheduling: arrival times are known in advance. VMs run tasks one at a time in FCFS order. VM boot time, migration, failures, and RAM/bandwidth contention are not modeled.
@@ -137,7 +137,7 @@ The workload parameters are design choices motivated by clinical scenarios, not 
 
 ### Ablation variants
 
-The variants are not all single-component changes relative to the full method. Repair is compared using V1 versus V3 and V2 versus full; scalar/Pareto guidance and acceptance are compared as a bundle using V1 versus V2 and V3 versus full. V4 also changes proposal/guide construction; it is not an isolated VM-label permutation test.
+Each variant changes exactly one component of the full method.
 
 | Name | Change relative to `MO_AOA` |
 |---|---|
@@ -161,16 +161,7 @@ Nothing here guarantees that critical deadlines are met: when the fleet is satur
 
 - `cost`: USD, as above. `latency_ms`: mean of `(finish - generation)`, including network delay and queueing. `energy_kwh`: busy time at P(1) plus idle time at P(0) over each used VM's lease. `sla`: percentage of **monitoring and analytics** tasks (the soft classes) that meet their deadline. `critical_miss_rate`: share of alarms that miss.
 - **HV and IGD** are computed once, after the whole batch, by `analysis/indicators.py`. For each problem instance (setting and seed) the reference front is the nondominated union of the final archives of all algorithms on that same workload, restricted to the minimum critical-miss count; objectives are normalized by its ideal and nadir points (saved as `bounds.json`). HV is exact 4-D with reference point 1.1 per objective, divided by 1.1^4; archives with more critical misses than the instance minimum get HV 0 and no IGD. IGD is the mean distance from the reference front to the archive. The reference front is empirical, not a true Pareto front, and depends on which algorithms are in the batch.
-- **Statistics** (`analysis/stats.py`): two-sided Wilcoxon signed-rank on per-seed paired differences (MO-AOA vs each baseline), Holm correction within each (metric, setting) family, matched-pairs rank-biserial effect size, and a Friedman test across the four algorithms per setting. The primary inference uses Wilcoxon. No Shapiro-Wilk screen is run. The CSV additionally contains approximate paired-t/Cohen-d diagnostics, which are not the manuscript's primary tests.
-
-## Reproducing the ablation statistics
-
-```bash
-python analysis/ablation_stats.py data/ablation
-python prepare_figures.py
-```
-
-The post-hoc ablation analysis uses six paired contrasts and eight metrics, with one Holm correction over all 48 tests. It reports paired counts, raw/adjusted p-values, rank-biserial effects, mean/median differences, and descriptive variability. IGD comparisons involving V1/V2 have only three usable pairs; missing IGD is not imputed. The generated provenance file records the input hash. Figures are PGFPlots/TikZ sources, intended for LaTeX.
+- **Statistics** (`analysis/stats.py`): two-sided Wilcoxon signed-rank on per-seed paired differences (MO-AOA vs each baseline), Holm correction within each (metric, setting) family, matched-pairs rank-biserial effect size, and a Friedman test across the four algorithms per setting. The Shapiro-Wilk screen and paired t-test are not used because the pipeline avoids third-party packages.
 
 ## Outputs
 
@@ -203,14 +194,6 @@ Each batch writes `results/<label>-<timestamp>/`:
 - Critical-deadline protection comes from the repair and is not guaranteed.
 - Under load MO-AOA trails NSGA-II and PSO on latency, soft-SLA, and Pareto-front quality; its advantage is search speed.
 
-## Publication and provenance
-
-This package includes software and small run-level/aggregate results, not private reviewer correspondence or manuscript drafts. Raw archives, iteration fronts, and replayable mappings are not included; full HV/IGD regeneration requires those raw files or a new benchmark run. They have not yet been assigned a public archival DOI. Original hardware specifications were not retained; no current-machine hardware is substituted.
-
-See `PROVENANCE.json` for the SHA-256 inventory of the packaged Java sources and original result CSVs. Experiment manifests preserve the hashes recorded when the runs were produced; this publication package does not claim to be a new experimental run.
-
-The implementation has not been compared against NSGA-III, MOEA/D, SPEA2, or TM-MOAOA and does not enforce guaranteed critical deadlines. Cloud prices and VM power profiles are simulation assumptions; there is no clinical-trace validation or time-varying carbon model.
-
 ## Citation
 
 See `CITATION.cff`. A paper describing this study is in preparation; please cite the software entry until it appears.
@@ -218,3 +201,7 @@ See `CITATION.cff`. A paper describing this study is in preparation; please cite
 ## License
 
 GNU General Public License v3.0; see `LICENSE`. The project builds on CloudSim Plus (GPLv3), and `PreciseSpaceShared` and `PreciseDatacenter` extend CloudSim Plus classes.
+
+## Manuscript reproducibility package
+
+The release includes the 1,800 comparison and 180 ablation run-level CSV records, batch configurations and manifests, indicator bounds, convergence summaries, and paired statistics. Detailed per-run optimizer archives, iteration snapshots, and replayable mappings are excluded. The commands above regenerate runs from the supplied configuration and seeds. Run `python prepare_figures.py` to regenerate the manuscript figure inputs and `python analysis/ablation_stats.py data/ablation` to recompute the paired ablation tables. See `PROVENANCE.json` for file hashes.

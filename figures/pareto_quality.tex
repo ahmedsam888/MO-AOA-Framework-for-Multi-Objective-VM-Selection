@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm,vertical sep=2cm},width=6cm,height=4.5cm,ybar,ymin=0,xtick={1,2,3,4},xticklabels={MO-AOA,NSGA-II,PSO,ACO},x tick label style={rotate=35,anchor=east,font=\scriptsize},grid=major]
+\nextgroupplot[title={HV (higher is better)}]
+\addplot coordinates {(1,0.004494117072556667) (2,0.33102205396795) (3,0.26483174680423094) (4,0.006090999285514666)};
+\nextgroupplot[title={IGD (lower is better)}]
+\addplot coordinates {(1,18.545765021384) (2,1.9728681273230833) (3,2.72818881779152) (4,22.673184831824635)};
+\end{groupplot}
+\end{tikzpicture}

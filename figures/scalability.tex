@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6cm,grid=major,xlabel={Tasks},ylabel={Mean search wall time (s)},ymode=log,legend style={font=\scriptsize,at={(0.5,-0.25)},anchor=north,legend columns=2}]
+\addplot+[color=blue,mark=none,thick] coordinates {(5000,9.014798533333334) (10000,16.203827763333333) (20000,29.421390253333332)};
+\addlegendentry{MO-AOA}
+\addplot+[color=red,mark=none,thick] coordinates {(5000,25.323768266666665) (10000,41.55891543) (20000,82.19078665666666)};
+\addlegendentry{NSGA-II}
+\addplot+[color=teal,mark=none,thick] coordinates {(5000,24.683190543333332) (10000,52.378587356666664) (20000,88.99798242333333)};
+\addlegendentry{PSO}
+\addplot+[color=orange,mark=none,thick] coordinates {(5000,162.05250709666666) (10000,298.02124516333333) (20000,548.9539230166666)};
+\addlegendentry{ACO}
+\end{axis}
+\end{tikzpicture}

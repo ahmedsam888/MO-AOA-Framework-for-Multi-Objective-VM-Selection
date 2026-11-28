@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2,horizontal sep=1.6cm,vertical sep=2cm},width=6cm,height=4.5cm,ybar,ymin=0,xtick={1,2,3,4},xticklabels={MO-AOA,NSGA-II,PSO,ACO},x tick label style={rotate=35,anchor=east,font=\scriptsize},grid=major]
+\nextgroupplot[title={Latency (ms)}]
+\addplot coordinates {(1,7319.513215880133) (2,4256.675023268366) (3,4299.897096983166) (4,8056.7698954928)};
+\nextgroupplot[title={Soft-SLA compliance (\%)}]
+\addplot coordinates {(1,59.52970815383333) (2,70.57132283626666) (3,71.92923111583333) (4,55.0551373125)};
+\nextgroupplot[title={Energy (kWh)}]
+\addplot coordinates {(1,0.06915848378222667) (2,0.06743439023277334) (3,0.06732342729047666) (4,0.06940436269992667)};
+\nextgroupplot[title={Cost (USD)}]
+\addplot coordinates {(1,0.07594111986003334) (2,0.07280632892584) (3,0.07284777572782) (4,0.07650386864825667)};
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+AGREEMENT scheduler=precise tasks=5000 rho=0.85 seed=42 mappings=20 metric=cost pearson_r=1.000000000 mean_abs_error=2.57359e-08 mean_rel_error=2.80966e-07 max_rel_error=3.47979e-07 sim_min=0.0893355 sim_max=0.0946878
+AGREEMENT scheduler=precise tasks=5000 rho=0.85 seed=42 mappings=20 metric=latency_ms pearson_r=1.000000000 mean_abs_error=0.00820671 mean_rel_error=1.49865e-06 max_rel_error=2.12164e-06 sim_min=3565.32 sim_max=9092.90
+AGREEMENT scheduler=precise tasks=5000 rho=0.85 seed=42 mappings=20 metric=norm_latency pearson_r=1.000000000 mean_abs_error=1.33354e-05 mean_rel_error=1.76874e-06 max_rel_error=2.63558e-06 sim_min=4.63977 sim_max=13.4988
+AGREEMENT scheduler=precise tasks=5000 rho=0.85 seed=42 mappings=20 metric=energy_kwh pearson_r=1.000000000 mean_abs_error=7.67124e-09 mean_rel_error=1.03714e-07 max_rel_error=1.15587e-07 sim_min=0.0724002 sim_max=0.0756528
+AGREEMENT scheduler=precise tasks=5000 rho=0.85 seed=42 mappings=20 metric=sla_violation pearson_r=1.000000000 mean_abs_error=0.00000 mean_rel_error=0.00000 max_rel_error=0.00000 sim_min=0.424572 sim_max=0.517218
+AGREEMENT scheduler=precise tasks=5000 rho=0.85 seed=42 mappings=20 metric=critical_misses pearson_r=1.000000000 mean_abs_error=0.00000 mean_rel_error=0.00000 max_rel_error=0.00000 sim_min=306.000 sim_max=338.000
